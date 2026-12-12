@@ -10,6 +10,7 @@ export const S = {
   invalidData:
     "Renovation data in this scene can't be read. Editing is turned off so nothing is overwritten.",
   updateFailed: (reason: string) => `That change wasn't saved: ${reason}`,
+  roomInvalid: "This room's renovation data can't be read, so it is left as it is.",
 
   roomsSection: 'Rooms',
   defaultsSection: 'Defaults',

@@ -25,7 +25,6 @@ function state(extra: (s: RenovationState) => void = () => {}): RenovationState 
     subfloor: 'timber',
     skirtingStays: true,
   })
-  s.rooms.zone_single = { flooringSpecId: 's1' }
   extra(s)
   return s
 }
@@ -84,7 +83,9 @@ const rows = () => [...document.querySelectorAll<HTMLElement>('[data-result-row]
 const within = (el: HTMLElement, name: string) =>
   [...el.querySelectorAll('button')].find((b) => b.textContent?.trim() === name)!
 
-beforeEach(() => seedScene(Object.values(singleRoomNodes())))
+beforeEach(() =>
+  seedScene(Object.values(singleRoomNodes({ metadata: { renovation: { flooringSpecId: 's1' } } }))),
+)
 afterEach(() => {
   globalThis.fetch = realFetch
 })

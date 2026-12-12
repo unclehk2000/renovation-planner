@@ -50,12 +50,17 @@ function choose(state: RenovationState, key: string, p: Product, alternatives: P
 function pricedSingleRoom(): { state: RenovationState; lines: DerivedLine[] } {
   const state = createRenovationState()
   state.flooringSpecs = [spec()]
-  state.rooms.zone_single = { flooringSpecId: 's1' }
   choose(state, 'flooring:s1:boards', product('boards', 4000, 2.22))
   choose(state, 'flooring:s1:underlay', product('underlay', 1500, 10))
   choose(state, 'flooring:s1:scotia', product('scotia', 650, 2.4, 'Wickes'))
   choose(state, 'flooring:doorbars', product('doorbar', 1200, null, 'Wickes'))
-  return { state, lines: flooringLines(roomQuantities(singleRoomNodes()), state) }
+  return {
+    state,
+    lines: flooringLines(
+      roomQuantities(singleRoomNodes({ metadata: { renovation: { flooringSpecId: 's1' } } })),
+      state,
+    ),
+  }
 }
 
 const nonTool = (lines: DerivedLine[]) => lines.filter((l) => l.kind !== 'tool')
@@ -74,10 +79,12 @@ test('totals the single room', () => {
 test('splits shared lines by room so room totals add up exactly', () => {
   const state = createRenovationState()
   state.flooringSpecs = [spec({ packCoverageM2: 2.4 })]
-  state.rooms.zone_left = { flooringSpecId: 's1' }
-  state.rooms.zone_right = { flooringSpecId: 's1' }
   choose(state, 'flooring:s1:boards', product('boards', 4000, 2.4))
-  const lines = flooringLines(roomQuantities(twoRoomNodes()), state)
+  const rooms = roomQuantities(twoRoomNodes()).map((q) => ({
+    ...q,
+    renovation: { flooringSpecId: 's1' },
+  }))
+  const lines = flooringLines(rooms, state)
   const s = budgetSummary(lines, state)
   expect(s.byRoom).toEqual({ zone_left: 22000, zone_right: 22000 })
 })

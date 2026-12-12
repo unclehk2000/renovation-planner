@@ -28,7 +28,7 @@ Searches run only when you click Search or Refresh. Each click is one SerpApi se
 
 ## Data
 
-Everything the plugin stores is in the scene, in the site node's `metadata.renovation`, so it saves, loads and undoes with the scene. Every change is one undo step. Quantities and costs are worked out from the scene each time and are never stored. A scene without renovation data reads as the default state. If the stored data can't be read, the panel says so, editing is turned off and the data is left untouched.
+Everything the plugin stores is in the scene under `metadata.renovation`: settings, flooring specs, products and price choices on the site node, and each room's own flooring spec and overrides on its zone, so a room keeps its settings when Pascal copies it or duplicates its floor. It all saves, loads and undoes with the scene. Every change is one undo step. Quantities and costs are worked out from the scene each time and are never stored. A scene without renovation data reads as the default state. If the stored data can't be read, the panel says so, editing is turned off and the data is left untouched.
 
 ## Development
 

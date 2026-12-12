@@ -12,7 +12,6 @@ export function createRenovationState(): RenovationState {
       searchLocation: '',
     },
     flooringSpecs: [],
-    rooms: {},
     products: [],
     choices: {},
     ownedTools: [],

@@ -101,13 +101,13 @@ Pascal Editor (MIT, last commit 11 Dec 2026) is a local-first 3D building editor
 
 The layer is one Pascal plugin package: a Renovation side panel, a Budget view, pure calculation modules, and a server module behind two API routes. Data flows one way: Pascal scene → room quantities → shopping lines → priced products → budget.
 
-**Data:** one `RenovationState` object, defined as a Zod schema, stored in the site node's `metadata.renovation`. It saves, loads and undoes with the scene, and scenes without it load unchanged. Rooms are keyed by zone id; ids that no longer exist are ignored.
+**Data:** Zod-validated state in `metadata.renovation`, in two places. The site node holds `RenovationState`, the project-wide part. Each zone holds its own room settings (`RoomRenovation`), so they travel with the room when Pascal copies a room or duplicates a floor. Both save, load and undo with the scene, scenes without them load unchanged, and stored data that fails validation is shown as read-only and never overwritten. Pascal's metadata register (`packages/core/src/contracts/reference-inventory.ts`) lists `metadata.renovation` as holding no node ids.
 
 | Part of `RenovationState` | Holds |
 | --- | --- |
 | `settings` | Default waste %, paint coverage and coats, contingency %, search location (town), stock sizes, stale-after days |
 | `flooringSpecs` | Named flooring specs: floor type, lay pattern, pack coverage, underlay built in, subfloor, skirting kept |
-| `rooms` (keyed by zone id) | Flooring spec, area and perimeter overrides |
+| Zone `metadata.renovation` (per room, not in `RenovationState`) | That room's flooring spec id, area and perimeter overrides |
 | `products` | Chosen and pinned products: title, retailer, URL, price in pence, unit, coverage per unit, source, `fetchedAt` |
 | `choices` (keyed by shopping-line key) | Chosen product, pinned alternatives, query, last search results |
 | `ownedTools` | Tools the owner already has, left out of the budget |

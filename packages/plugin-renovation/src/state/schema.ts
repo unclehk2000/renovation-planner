@@ -84,7 +84,6 @@ export const RenovationState = z.object({
   version: z.literal(1),
   settings: RenovationSettings,
   flooringSpecs: z.array(FlooringSpec),
-  rooms: z.record(z.string(), RoomRenovation),
   products: z.array(Product),
   choices: z.record(z.string(), LineChoice),
   ownedTools: z.array(z.string()),

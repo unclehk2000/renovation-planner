@@ -36,3 +36,21 @@ test('returns null area for an open enclosure', () => {
 test('skips outdoor zones', () => {
   expect(roomQuantities(singleRoomNodes({ roomType: 'patio' }))).toEqual([])
 })
+
+test("reads each room's renovation settings from its zone", () => {
+  const [q] = roomQuantities(
+    singleRoomNodes({ metadata: { renovation: { flooringSpecId: 's1' } } }),
+  )
+  expect(q!.renovation).toEqual({ flooringSpecId: 's1' })
+  expect(q!.renovationInvalid).toBe(false)
+  const [plain] = roomQuantities(singleRoomNodes())
+  expect(plain!.renovation).toEqual({})
+})
+
+test('flags a room whose stored renovation data is invalid', () => {
+  const [q] = roomQuantities(
+    singleRoomNodes({ metadata: { renovation: { areaOverrideM2: 'big' } } }),
+  )
+  expect(q!.renovation).toEqual({})
+  expect(q!.renovationInvalid).toBe(true)
+})

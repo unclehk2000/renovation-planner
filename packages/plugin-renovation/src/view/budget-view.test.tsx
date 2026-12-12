@@ -46,7 +46,6 @@ function pricedState(ownedTools: readonly string[]): RenovationState {
       skirtingStays: true,
     },
   ]
-  s.rooms.zone_single = { flooringSpecId: 's1' }
   const choose = (key: string, p: Product) => {
     s.products.push(p)
     s.choices[key] = { chosenProductId: p.id, alternativeIds: [] }
@@ -66,7 +65,7 @@ const row = (first: string) =>
 
 let downloads: { name: string; href: string }[]
 beforeEach(() => {
-  seedScene(Object.values(singleRoomNodes()))
+  seedScene(Object.values(singleRoomNodes({ metadata: { renovation: { flooringSpecId: 's1' } } })))
   downloads = []
   const w = window as unknown as {
     HTMLAnchorElement: { prototype: HTMLAnchorElement }

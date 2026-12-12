@@ -620,8 +620,8 @@ Expected: all pass.
 
 - [ ] **Step 2: Confirm the key stays private**
 
-Run: `grep -r "SERPAPI_KEY" apps/editor/.next/static 2>/dev/null`
-Expected: no output.
+Put a dummy key in `.env` (`SERPAPI_KEY=leak-check-7f3a9c`), run `bun run build`, then run `grep -rF "leak-check-7f3a9c" apps/editor/.next/static`, and put the real key back afterwards.
+Expected: no output. The setting's name, `SERPAPI_KEY`, may appear in the help messages; only the key's value must never appear.
 
 - [ ] **Step 3: Old scenes still load**
 

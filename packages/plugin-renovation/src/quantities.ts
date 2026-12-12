@@ -12,6 +12,8 @@ import {
   type WallNode,
   type ZoneNode,
 } from '@pascal-app/core'
+import { readRoomRenovation } from './state/room'
+import type { RoomRenovation } from './state/schema'
 
 export interface RoomQuantities {
   zoneId: string
@@ -25,6 +27,10 @@ export interface RoomQuantities {
   doorWidthM: number
   /** True when the floor plate was unavailable and the clear outline was used instead. */
   approximate: boolean
+  /** This room's own settings, stored on its zone. */
+  renovation: RoomRenovation
+  /** The zone holds renovation data that fails validation; it reads as empty and must not be overwritten. */
+  renovationInvalid: boolean
 }
 
 /** A door counts for a room when its centre lies on the room's centre-line outline. */
@@ -73,6 +79,7 @@ export function roomQuantities(nodes: Readonly<Record<string, AnyNode>>): RoomQu
       const report = open ? null : deriveZoneQuantityReport(zone, nodes)
       const surface = report?.floorSurface.status === 'available' ? report.floorSurface.value : null
 
+      const { room, invalid } = readRoomRenovation(zone)
       const roomDoors = doors.filter((door) => {
         const wall = nodes[door.wallId ?? door.parentId ?? '']
         if (wall?.type !== 'wall' || wall.parentId !== levelId) return false
@@ -88,6 +95,8 @@ export function roomQuantities(nodes: Readonly<Record<string, AnyNode>>): RoomQu
         doorIds: roomDoors.map((door) => door.id),
         doorWidthM: roomDoors.reduce((sum, door) => sum + door.width, 0),
         approximate: surface === null,
+        renovation: room,
+        renovationInvalid: invalid,
       }
     })
 }

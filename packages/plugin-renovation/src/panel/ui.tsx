@@ -39,9 +39,10 @@ export const styles = {
 /** `updateRenovation` that reports a failed change as a message instead of throwing into React. */
 export function useSafeUpdate() {
   const [error, setError] = useState<string | null>(null)
-  const update = useCallback((change: (state: RenovationState) => void) => {
+  /** Runs a scene write, turning a refusal into a message instead of an exception. */
+  const run = useCallback((action: () => void) => {
     try {
-      updateRenovation(change)
+      action()
       setError(null)
       return true
     } catch (e) {
@@ -49,7 +50,11 @@ export function useSafeUpdate() {
       return false
     }
   }, [])
-  return { update, error }
+  const update = useCallback(
+    (change: (state: RenovationState) => void) => run(() => updateRenovation(change)),
+    [run],
+  )
+  return { update, run, error }
 }
 
 export function ErrorLine({ error }: { error: string | null }) {

@@ -35,10 +35,12 @@ function SpecCard({
   spec,
   state,
   update,
+  onDelete,
 }: {
   spec: FlooringSpec
   state: RenovationState
   update: Update
+  onDelete: (specId: string) => void
 }) {
   const edit = (change: (target: FlooringSpec) => void) =>
     update((s) => {
@@ -149,16 +151,7 @@ function SpecCard({
       <ActionButton
         aria-label={S.deleteSpec(spec.name)}
         label={S.deleteSpec(spec.name)}
-        onClick={() =>
-          update((s) => {
-            s.flooringSpecs = s.flooringSpecs.filter((candidate) => candidate.id !== spec.id)
-            for (const [zoneId, room] of Object.entries(s.rooms)) {
-              if (room.flooringSpecId !== spec.id) continue
-              delete room.flooringSpecId
-              if (Object.keys(room).length === 0) delete s.rooms[zoneId]
-            }
-          })
-        }
+        onClick={() => onDelete(spec.id)}
         type="button"
       />
     </fieldset>
@@ -169,10 +162,12 @@ function SpecCard({
 export function SpecEditor({
   state,
   update,
+  onDelete,
   disabled,
 }: {
   state: RenovationState
   update: Update
+  onDelete: (specId: string) => void
   disabled: boolean
 }) {
   return (
@@ -180,7 +175,7 @@ export function SpecEditor({
       <p style={styles.heading}>{S.specsHeading}</p>
       {!disabled &&
         state.flooringSpecs.map((spec) => (
-          <SpecCard key={spec.id} spec={spec} state={state} update={update} />
+          <SpecCard key={spec.id} onDelete={onDelete} spec={spec} state={state} update={update} />
         ))}
       <ActionButton
         disabled={disabled}

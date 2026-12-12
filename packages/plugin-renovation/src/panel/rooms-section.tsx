@@ -2,26 +2,14 @@ import { SliderControl } from '@pascal-app/editor'
 import { useDerived } from '../derived'
 import type { RoomQuantities } from '../quantities'
 import type { RenovationState, RoomRenovation } from '../state/schema'
+import { deleteFlooringSpec, updateRoomRenovation } from '../state/store'
 import { formatM, formatM2, S } from '../strings'
 import { SpecEditor } from './spec-editor'
 import { ErrorLine, InvalidNotice, SelectField, styles, useSafeUpdate } from './ui'
 
-type Update = ReturnType<typeof useSafeUpdate>['update']
+type Run = ReturnType<typeof useSafeUpdate>['run']
 
 const NONE = ''
-
-/** Applies `change` to a room's entry, dropping the entry when nothing is left in it. */
-function editRoom(update: Update, zoneId: string, change: (room: RoomRenovation) => void) {
-  update((s) => {
-    const room = { ...s.rooms[zoneId] }
-    change(room)
-    for (const key of Object.keys(room) as (keyof RoomRenovation)[]) {
-      if (room[key] === undefined) delete room[key]
-    }
-    if (Object.keys(room).length === 0) delete s.rooms[zoneId]
-    else s.rooms[zoneId] = room
-  })
-}
 
 function measure(value: number | null, format: (v: number) => string, approximate: boolean) {
   if (value === null) return S.areaNeeded
@@ -31,15 +19,18 @@ function measure(value: number | null, format: (v: number) => string, approximat
 function RoomRow({
   room,
   state,
-  update,
-  disabled,
+  run,
+  sceneInvalid,
 }: {
   room: RoomQuantities
   state: RenovationState
-  update: Update
-  disabled: boolean
+  run: Run
+  sceneInvalid: boolean
 }) {
-  const stored = state.rooms[room.zoneId] ?? {}
+  const disabled = sceneInvalid || room.renovationInvalid
+  const editRoom = (change: (r: RoomRenovation) => void) =>
+    run(() => updateRoomRenovation(room.zoneId, change))
+  const stored = room.renovation
   const specExists = state.flooringSpecs.some((spec) => spec.id === stored.flooringSpecId)
   const area = stored.areaOverrideM2 ?? room.floorAreaM2
   const perimeter = stored.perimeterOverrideM ?? room.perimeterM
@@ -53,11 +44,12 @@ function RoomRow({
           {measure(area, formatM2, approximate)} · {measure(perimeter, formatM, approximate)}
         </span>
       </div>
+      {room.renovationInvalid && <p style={styles.muted}>{S.roomInvalid}</p>}
       <SelectField
         disabled={disabled}
         label={S.roomFlooring(room.name)}
         onChange={(specId) =>
-          editRoom(update, room.zoneId, (r) => {
+          editRoom((r) => {
             r.flooringSpecId = specId === NONE ? undefined : specId
           })
         }
@@ -76,7 +68,7 @@ function RoomRow({
             min={0}
             onChange={() => {}}
             onCommit={(value) =>
-              editRoom(update, room.zoneId, (r) => {
+              editRoom((r) => {
                 r.areaOverrideM2 = value > 0 ? value : undefined
               })
             }
@@ -92,7 +84,7 @@ function RoomRow({
             min={0}
             onChange={() => {}}
             onCommit={(value) =>
-              editRoom(update, room.zoneId, (r) => {
+              editRoom((r) => {
                 r.perimeterOverrideM = value > 0 ? value : undefined
               })
             }
@@ -110,7 +102,7 @@ function RoomRow({
 /** Rooms with their measured size, flooring spec and overrides, plus the spec editor. */
 export function RoomsSection() {
   const { rooms, state, invalid } = useDerived()
-  const { update, error } = useSafeUpdate()
+  const { update, run, error } = useSafeUpdate()
 
   return (
     <div style={styles.stack}>
@@ -118,10 +110,15 @@ export function RoomsSection() {
       <ErrorLine error={error} />
       {rooms.length === 0 && <p style={styles.muted}>{S.noRooms}</p>}
       {rooms.map((room) => (
-        <RoomRow disabled={invalid} key={room.zoneId} room={room} state={state} update={update} />
+        <RoomRow key={room.zoneId} room={room} run={run} sceneInvalid={invalid} state={state} />
       ))}
       {rooms.length > 0 && !invalid && <p style={styles.muted}>{S.overrideHint}</p>}
-      <SpecEditor disabled={invalid} state={state} update={update} />
+      <SpecEditor
+        disabled={invalid}
+        onDelete={(specId) => run(() => deleteFlooringSpec(specId))}
+        state={state}
+        update={update}
+      />
     </div>
   )
 }

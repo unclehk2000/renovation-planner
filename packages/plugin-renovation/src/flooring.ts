@@ -259,17 +259,18 @@ export function flooringLines(rooms: RoomQuantities[], state: RenovationState): 
   const specs = new Map(state.flooringSpecs.map((s) => [s.id, s]))
   const groups = new Map<string, SpecGroup>()
   for (const q of rooms) {
-    const r = state.rooms[q.zoneId]
-    const spec = r?.flooringSpecId ? specs.get(r.flooringSpecId) : undefined
-    if (!r || !spec) continue
+    const r = q.renovation
+    const spec = r.flooringSpecId ? specs.get(r.flooringSpecId) : undefined
+    if (!spec) continue
     const group = groups.get(spec.id) ?? { spec, rooms: [] }
     group.rooms.push({ q, r })
     groups.set(spec.id, group)
   }
   if (!groups.size) return []
 
+  const specByZone = new Map(rooms.map((q) => [q.zoneId, q.renovation.flooringSpecId]))
   const specOf = (zoneId: string) => {
-    const id = state.rooms[zoneId]?.flooringSpecId
+    const id = specByZone.get(zoneId)
     return id && specs.has(id) ? id : undefined
   }
   const lines = [...groups.values()].flatMap((g) => specLines(g, state))
