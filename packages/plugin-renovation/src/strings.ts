@@ -1,5 +1,5 @@
 import type { PriceErrorCode } from './server/serpapi'
-import type { FloorType, LayPattern, Subfloor } from './state/schema'
+import type { FloorType, LayPattern, Stage, Subfloor } from './state/schema'
 
 export const S = {
   pluginLabel: 'Renovation',
@@ -88,6 +88,41 @@ export const S = {
     upstream: 'The price service had a problem. Try again later.',
     forbidden: 'Price search only works when the editor runs on this computer (localhost).',
   } satisfies Record<PriceErrorCode, string>,
+
+  budgetHeading: 'Renovation budget',
+  budgetEmpty: 'Nothing to cost yet. Assign flooring specs to rooms in the Renovation panel.',
+  notPriced: (n: number) => `${n} ${n === 1 ? 'item' : 'items'} not priced yet`,
+  byStageHeading: 'By stage',
+  byRoomHeading: 'By room',
+  colItem: 'Item',
+  colQuantity: 'Quantity',
+  colCost: 'Cost',
+  colSaving: 'Saving',
+  colOwned: 'Owned',
+  colRoom: 'Room',
+  stageTotal: (stage: string) => `${stage} total`,
+  iOwnThis: 'I own this',
+  iOwn: (tool: string) => `I own the ${tool}`,
+  owned: 'Owned',
+  notPricedCell: 'Not priced',
+  savingHint: 'Cheaper with a pinned alternative',
+  wholeJob: 'Whole job',
+  subtotal: 'Subtotal',
+  contingency: 'Contingency',
+  total: 'Total',
+  downloadCsv: 'Download CSV',
+  printList: 'Print shopping list',
+  shoppingListTitle: (name: string) => `${name}: shopping list`,
+  colRetailerTotal: 'Retailer total',
+  csvName: (name: string) => `${name} budget.csv`,
+  defaultSceneName: 'Renovation',
+  stages: {
+    flooring: 'Flooring',
+    paint: 'Paint',
+    furniture: 'Furniture',
+    kitchen: 'Kitchen',
+    stairs: 'Stairs',
+  } satisfies Record<Stage, string>,
 
   floorTypes: {
     solid: 'Solid wood',
