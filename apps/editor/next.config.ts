@@ -51,6 +51,7 @@ const nextConfig: NextConfig = {
     '@pascal-app/plugin-bones',
     '@webxr/plugin',
     '@pascal-app/plugin-environment',
+    '@renovation/pascal-plugin',
     '@dgreenheck/ez-tree',
   ],
   turbopack: {

@@ -8,7 +8,7 @@ import {
   registerNode,
 } from '@pascal-app/core'
 import { sdfChecksFromEnv, setSdfChecks } from '@pascal-app/core/usage-field'
-import { registerEditorHostPanel } from '@pascal-app/editor'
+import { registerEditorHostPanel, registerEditorHostView } from '@pascal-app/editor'
 import { builtinPlugin } from '@pascal-app/nodes'
 import { bonesHostPanel, bonesPlugin } from '@pascal-app/plugin-bones'
 import {
@@ -18,6 +18,7 @@ import {
 } from '@pascal-app/plugin-environment'
 import { treesHostPanel, treesPlugin } from '@pascal-app/plugin-trees'
 import { configureViewer, registerViewerPresentation } from '@pascal-app/viewer'
+import { budgetHostView, renovationHostPanel, renovationPlugin } from '@renovation/pascal-plugin'
 import { webXRHostPanel, webXRPlugin } from '@webxr/plugin'
 
 configureViewer({
@@ -140,6 +141,9 @@ extendPluginDiscovery(async () => {
 })
 extendPluginDiscovery(async () => [webXRPlugin])
 registerEditorHostPanel(webXRHostPanel)
+extendPluginDiscovery(async () => [renovationPlugin])
+registerEditorHostPanel(renovationHostPanel)
+registerEditorHostView(budgetHostView)
 
 loadBuiltinsSync()
 void loadExternalPlugins()
