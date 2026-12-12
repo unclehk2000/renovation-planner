@@ -18,7 +18,7 @@
 
 ## Global Constraints
 
-- Bun 1.4+, Node 24. Repo commands: `bun install`, `bun dev` (http://localhost:3002), `bun run check`, `bun run check-types`, `bun test` (inside the package: `bun test` in `packages/plugin-renovation`).
+- Bun 1.4.4+, Node 22.23.4+ on 22.x (Pascal also accepts 24.22.1+ or 26.12.1+; not 23 or 25). Repo commands: `bun install`, `bun dev` (http://localhost:3002), `bun run check`, `bun run check-types`, `bun test` (inside the package: `bun test` in `packages/plugin-renovation`).
 - Read `AGENTS.md`, `DECISIONS.md`, `apps/editor/AGENTS.md` (Next.js 16 differs from older versions: read its bundled docs before writing route code) and `wiki/architecture/plugin-authoring.md` before Task 1.
 - All renovation code lives in `packages/plugin-renovation`. Outside it, change only:
   - `apps/editor/lib/bootstrap.ts` (registration lines)

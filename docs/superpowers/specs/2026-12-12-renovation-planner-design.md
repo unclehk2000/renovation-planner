@@ -272,7 +272,7 @@ The tests use one synthetic room: wall centre lines 4.10 × 3.10 m with 0.10 m w
 
 **Left to the builder:** panel layout; title-parsing rules for pack sizes; the nesting algorithm for template furniture; test structure.
 
-**Owner actions:** before phase 0, install Bun 1.4+ and Node 24. Before phase 1, create a SerpApi account, put the key in `.env`, and enter the home town for search location. Before phase 3, install the New Era desktop app.
+**Owner actions:** before phase 0, install Bun 1.4.4+ and Node 22.23.4+ (or 24.22.1+). Before phase 1, create a SerpApi account, put the key in `.env`, and enter the home town for search location. Before phase 3, install the New Era desktop app.
 
 **Stairs:** no stairs change in this renovation. The owner wants stair cladding in the app, so it is phase 5, after the stages the renovation needs.
 
