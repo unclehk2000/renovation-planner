@@ -1,9 +1,17 @@
+import { PanelSection } from '@pascal-app/editor'
 import { S } from '../strings'
+import { DefaultsSection } from './defaults-section'
+import { RoomsSection } from './rooms-section'
 
 export default function RenovationPanel() {
   return (
-    <section>
-      <h2>{S.pluginLabel}</h2>
-    </section>
+    <div style={{ display: 'flex', flexDirection: 'column' }}>
+      <PanelSection title={S.roomsSection}>
+        <RoomsSection />
+      </PanelSection>
+      <PanelSection defaultExpanded={false} title={S.defaultsSection}>
+        <DefaultsSection />
+      </PanelSection>
+    </div>
   )
 }
