@@ -1316,6 +1316,12 @@ export const METADATA_REFERENCES: readonly ExistingReference[] = [
     dependents: ['metadata.porchPart', 'metadata.porchSeed'],
     note: "The porch room a post or beam was made for by the structure kernel (lib/porch-framing-sync), which part of its framing and its shape as made; a porch gone takes its parts with it, one edited by hand stays the user's own.",
   }),
+  meta('renovation.rooms.@key', {
+    ...policy('node', 'internal', 'drop', 'strip'),
+    targetKinds: ['zone'],
+    dependents: ['metadata.renovation'],
+    note: "Renovation plugin (@renovation/pascal-plugin) on the site: per-room flooring choices keyed by zone id. No clone remaps it, so a copied scene's rooms keep the old zones' ids and lose their choices; a deleted zone's entry is ignored. The rest of the state (specs, products, choices, owned tools) names no node.",
+  }),
 ]
 
 const described = (reason: string, paths: readonly string[]) =>
