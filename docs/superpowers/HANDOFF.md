@@ -8,3 +8,4 @@ Append-only, newest at the bottom. One line per merge or blocker:
 2026-12-12 12:13 | Cloud | Task 2 | merged | roomQuantities(nodes) in src/quantities.ts (5 tests). PC: the in-app check (4.10 × 3.10 m room → 12.00 m²) is yours.
 2026-12-12 12:15 | Cloud | Task 3 | merged | flooringLines, unitsFor, defaultQuery (src/flooring.ts), TOOL_NAMES and FLOORING_TOOLS (src/tools.ts); 13 tests. No door-bar line is emitted when no doorway needs one.
 2026-12-12 12:16 | Cloud | Task 4 | merged | parseCoverage, pricePence, normaliseResult, unitPricePence, lineCostPence, isStale, coverageKindFor (src/pricing/normalise.ts); 15 tests.
+2026-12-12 12:18 | Cloud | Task 5 | merged | src/server/serpapi.ts (export @renovation/pascal-plugin/server), routes apps/editor/app/api/prices{,/usage}/route.ts, browser client src/pricing/client.ts; 16 tests. PC: type-check apps/editor and run the curl check (no key → {"error":"no-key"}).
